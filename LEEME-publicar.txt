@@ -1,0 +1,48 @@
+# Publicar el deck LUDOX en GitHub Pages
+
+Todo está listo. La carpeta ya tiene el index.html, la imagen de preview
+y el repositorio de git inicializado con el commit hecho.
+
+Solo te faltan 2 pasos desde tu Mac.
+
+------------------------------------------------------------
+PASO 1 — Abre la Terminal en esta carpeta
+------------------------------------------------------------
+
+Descomprime el zip donde quieras (por ejemplo en ~/presentaciones/).
+Luego, en la Terminal:
+
+    cd ruta/donde/descomprimiste/ludox-estructura-90-dias
+
+(Si la dejaste en presentaciones, sería:
+    cd ~/presentaciones/ludox-estructura-90-dias )
+
+------------------------------------------------------------
+PASO 2 — Copia y pega ESTE bloque completo
+------------------------------------------------------------
+
+    gh repo create ludox-estructura-90-dias --public --source=. --push
+    gh api repos/juanfelareal/ludox-estructura-90-dias/pages -X POST --input - <<'EOF'
+    {"build_type":"legacy","source":{"branch":"main","path":"/"}}
+    EOF
+
+Eso es todo.
+
+------------------------------------------------------------
+TU LINK PARA COMPARTIR
+------------------------------------------------------------
+
+    https://juanfelareal.github.io/ludox-estructura-90-dias/
+
+Tarda 1-2 minutos en quedar activo después del segundo comando.
+Ya trae la imagen de preview, así que se ve bien al compartirlo por WhatsApp.
+
+------------------------------------------------------------
+SI ALGO FALLA
+------------------------------------------------------------
+
+- "gh: command not found"  ->  instala GitHub CLI:  brew install gh
+- "not logged in"          ->  corre:  gh auth login
+- El repo ya existe        ->  borra el viejo en github.com o usa otro nombre
+                               (ej: ludox-estructura-90-dias-v2) en ambos comandos
+                               y en el link.
